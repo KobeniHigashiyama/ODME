@@ -1,0 +1,61 @@
+### ODME API Tests
+
+### 1. Health Check
+GET http://localhost:8000/health
+
+### 2. Create new anomaly - Elemental
+POST http://localhost:8000/anomalies/ingest
+Content-Type: application/json
+
+{
+  "category": "Elemental",
+  "location": "Black Lake, Sumava",
+  "detection_time": "2025-01-24T22:15:00Z",
+  "attributes": [
+    {"key": "origin", "value": "Slavic"},
+    {"key": "entity", "value": "WaterSpirit"},
+    {"key": "aggressiveness", "value": "high"}
+  ]
+}
+
+### 3. Create new anomaly - Demon (high threat)
+POST http://localhost:8000/anomalies/ingest
+Content-Type: application/json
+
+{
+  "category": "Demon",
+  "location": "Devil's Wall, Cesky Krumlov",
+  "detection_time": "2025-01-24T23:30:00Z",
+  "attributes": [
+    {"key": "origin", "value": "Slavic"},
+    {"key": "aggressiveness", "value": "extreme"},
+    {"key": "intelligence", "value": "genius"}
+  ]
+}
+
+### 4. Get all anomalies
+GET http://localhost:8000/anomalies
+
+### 5. Get anomalies filtered by category
+GET http://localhost:8000/anomalies?category=Elemental
+
+### 6. Get anomalies with minimum threat level
+GET http://localhost:8000/anomalies?min_threat=70
+
+### 7. Get summary overview
+GET http://localhost:8000/anomalies/summary
+
+### 8. Get specific anomaly (replace {id} with actual ID)
+GET http://localhost:8000/anomalies/{id}
+
+### 9. Add agent report (replace {id} with actual anomaly ID)
+POST http://localhost:8000/anomalies/{id}/reports
+Content-Type: application/json
+
+{
+  "agent_name": "John Novak",
+  "report_summary": "Activity traces detected in the lake area. Additional monitoring required."
+}
+
+### 10. Mark anomaly as resolved (replace {id} with actual anomaly ID)
+POST http://localhost:8000/anomalies/{id}/resolve
